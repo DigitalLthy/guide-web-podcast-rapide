@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Du sujet au site en ligne — Guide étudiant</title>
+<style>
+  :root{
+    --blue-900:#0a2540;
+    --blue-700:#13386b;
+    --blue-500:#1d5cad;
+    --blue-100:#e7f0fb;
+    --orange-600:#e8590c;
+    --orange-400:#ff8a3d;
+    --orange-100:#fff1e6;
+    --paper:#f7f8fa;
+    --ink:#10182a;
+    --ink-soft:#4a5568;
+    --line:#dde3ec;
+    --radius:14px;
+    --maxw:1120px;
+    --font-display:'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --font-body:'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono:'JetBrains Mono', 'SF Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+
+  h1,h2,h3{
+    font-family:var(--font-display);
+    margin:0;
+    line-height:1.1;
+    letter-spacing:-0.01em;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* === SKIP LINK / FOCUS === */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--orange-600);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* === NAV === */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,248,250,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;
+  }
+  .nav-brand{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--blue-900);
+    display:flex;align-items:center;gap:8px;
+    text-decoration:none;
+  }
+  .nav-brand .dot{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--orange-600);
+    display:inline-block;
+  }
+  .nav-links{
+    display:flex;gap:28px;
+    list-style:none;margin:0;padding:0;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size:0.92rem;
+    font-weight:500;
+    color:var(--blue-700);
+    position:relative;
+    padding:6px 0;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;left:0;right:0;bottom:0;
+    height:2px;background:var(--orange-600);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .2s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-toggle{
+    display:none;
+    background:none;border:none;cursor:pointer;
+    width:40px;height:40px;
+    align-items:center;justify-content:center;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:'';display:block;
+    width:22px;height:2px;background:var(--blue-900);
+    position:relative;transition:.2s;
+  }
+  .nav-toggle span::before{position:absolute;top:-7px;}
+  .nav-toggle span::after{position:absolute;top:7px;}
+
+  /* === HERO === */
+  .hero{
+    position:relative;
+    padding:110px 0 100px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 70%),
+      linear-gradient(155deg, var(--blue-900) 0%, var(--blue-700) 55%, #14457f 100%);
+  }
+  .hero-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(2px);
+    z-index:1;
+    pointer-events:none;
+  }
+  .hero-blob.b1{
+    width:340px;height:340px;
+    top:-120px;right:-80px;
+    background:radial-gradient(circle at 35% 35%, var(--orange-400), var(--orange-600) 70%);
+    opacity:0.85;
+    animation:float-a 9s ease-in-out infinite;
+  }
+  .hero-blob.b2{
+    width:180px;height:180px;
+    bottom:-60px;left:8%;
+    background:radial-gradient(circle at 35% 35%, #3a7bd5, var(--blue-500) 70%);
+    opacity:0.55;
+    animation:float-b 11s ease-in-out infinite;
+  }
+  .hero-blob.b3{
+    width:90px;height:90px;
+    top:18%;right:28%;
+    background:var(--orange-600);
+    opacity:0.5;
+    animation:float-c 7s ease-in-out infinite;
+  }
+  .hero-shape{
+    position:absolute;
+    z-index:1;
+    pointer-events:none;
+  }
+  .hero-shape.star{
+    top:14%;left:6%;
+    width:34px;height:34px;
+    color:var(--orange-400);
+    opacity:0.8;
+    animation:spin-slow 14s linear infinite;
+  }
+  .hero-shape.ring{
+    bottom:12%;right:6%;
+    width:60px;height:60px;
+    border:3px solid rgba(255,138,61,0.5);
+    border-radius:50%;
+    animation:float-b 8s ease-in-out infinite;
+  }
+  @keyframes float-a{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(-18px,22px) scale(1.06);}
+  }
+  @keyframes float-b{
+    0%,100%{transform:translate(0,0);}
+    50%{transform:translate(14px,-16px);}
+  }
+  @keyframes float-c{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(10px,12px) scale(0.85);}
+  }
+  @keyframes spin-slow{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+  .hero .wrap{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr;
+    gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.78rem;font-weight:700;
+    letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--blue-900);
+    background:var(--orange-400);
+    padding:7px 16px 7px 12px;
+    border-radius:999px;
+    margin-bottom:22px;
+    transform:rotate(-2deg);
+  }
+  .eyebrow::before{
+    content:'✦';width:auto;background:none;
+    font-size:0.9rem;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.8vw, 3.7rem);
+    color:#fff;
+    font-weight:600;
+  }
+  .hero h1 em{
+    font-style:normal;
+    font-family:var(--font-display);
+    color:var(--blue-900);
+    background:var(--orange-400);
+    padding:0 10px;
+    border-radius:8px;
+    display:inline;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+    transform:rotate(-1deg);
+    display:inline-block;
+  }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:1.1rem;
+    color:rgba(255,255,255,0.78);
+    max-width:48ch;
+  }
+  .hero-cta{
+    margin-top:34px;
+    display:flex;gap:14px;flex-wrap:wrap;
+  }
+
+  /* hero audio player */
+  .hero-player{
+    margin-top:32px;
+    max-width:440px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:16px;
+    padding:20px 22px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .hero-player .player-label{
+    display:flex;align-items:center;gap:8px;
+    font-size:0.74rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.08em;
+    color:var(--orange-400);
+  }
+  .hero-player .player-label .live-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--orange-600);
+    flex-shrink:0;
+    animation:pulse-dot 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.5;transform:scale(0.8);}
+  }
+  .hero-player audio{
+    width:100%;
+    height:38px;
+    border-radius:999px;
+    accent-color:var(--orange-600);
+  }
+  .hero-player audio::-webkit-media-controls-panel{
+    background-color:rgba(255,255,255,0.06);
+    border-radius:999px;
+  }
+  .hero-player .player-disclosure{
+    font-size:0.78rem;
+    color:rgba(255,255,255,0.6);
+    display:flex;align-items:center;gap:6px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:700;font-size:0.96rem;
+    text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease;
+    cursor:pointer;
+  }
+  .hero .btn:hover{transform:translateY(-3px) rotate(-1deg);}
+  .hero .btn-primary{
+    background:var(--orange-600);
+    color:#fff;
+    box-shadow:0 10px 24px -8px rgba(232,89,12,0.65);
+  }
+  .hero .btn-ghost{
+    background:rgba(255,255,255,0.06);
+    color:#fff;
+    border-color:rgba(255,255,255,0.25);
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:var(--orange-600);
+    color:#fff;
+    box-shadow:0 8px 20px -8px rgba(232,89,12,0.55);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--blue-900);
+    border-color:var(--line);
+  }
+
+  /* hero signature: route diagram */
+  .route-card{
+    position:relative;
+    background:var(--orange-600);
+    border-radius:22px;
+    padding:30px 26px;
+    color:#fff;
+    box-shadow:0 30px 60px -16px rgba(0,0,0,0.4);
+    transform:rotate(2.5deg);
+    transition:transform .3s ease;
+  }
+  .route-card:hover{
+    transform:rotate(0deg) scale(1.02);
+  }
+  .route-card .route-label{
+    font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;
+    color:rgba(255,255,255,0.85);font-weight:700;margin-bottom:16px;
+  }
+  .route-steps{list-style:none;margin:0;padding:0;}
+  .route-steps li{
+    border-top:1px solid rgba(255,255,255,0.18);
+  }
+  .route-steps li:first-child{border-top:none;}
+  .route-steps li a{
+    display:flex;align-items:center;gap:14px;
+    padding:11px 0;
+    font-size:0.93rem;
+    text-decoration:none;
+    color:inherit;
+    border-radius:8px;
+    transition:transform .15s ease, padding-left .15s ease;
+  }
+  .route-steps li a:hover,
+  .route-steps li a:focus-visible{
+    padding-left:6px;
+  }
+  .route-steps li a:hover .num,
+  .route-steps li a:focus-visible .num{
+    background:var(--blue-900);color:var(--orange-400);
+  }
+  .route-steps .num{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--blue-900);
+    color:var(--orange-400);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:0.75rem;font-weight:600;
+    flex-shrink:0;
+    transition:background .15s ease, color .15s ease;
+  }
+  .route-steps li.active .num{
+    background:var(--blue-900);color:var(--orange-400);
+  }
+  .route-steps li.active span:last-child{color:#fff;font-weight:700;}
+  .route-steps li span:last-child{color:rgba(255,255,255,0.8);}
+
+  /* === SECTION SHELL === */
+  section.block{
+    padding:84px 0;
+    border-top:1px solid var(--line);
+  }
+  section.block:nth-of-type(even){
+    background:#ffffff;
+  }
+  .block-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .block-head .tag{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--blue-500);
+    background:var(--blue-100);
+    padding:5px 11px;
+    border-radius:6px;
+    display:inline-block;
+    margin-bottom:14px;
+    font-weight:600;
+  }
+  .block-head h2{
+    font-size:clamp(1.6rem, 3vw, 2.3rem);
+    color:var(--blue-900);
+  }
+  .block-head p{
+    max-width:38ch;
+    color:var(--ink-soft);
+    font-size:0.98rem;
+    margin:0;
+  }
+
+  /* === STEP NUMBER LARGE (for the 5-step sequence) === */
+  .step-marker{
+    font-family:var(--font-display);
+    font-size:0.95rem;
+    font-weight:600;
+    color:var(--orange-600);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:10px;
+  }
+  .step-marker .line{
+    width:32px;height:1px;background:var(--orange-600);
+  }
+
+  /* === GRID CARDS === */
+  .grid-3{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .grid-2{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 24px;
+  }
+  section.block:nth-of-type(even) .card{
+    background:var(--paper);
+  }
+  .card h3{
+    font-size:1.05rem;
+    color:var(--blue-900);
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .card p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:0.93rem;
+  }
+  .card .icon{
+    width:38px;height:38px;
+    border-radius:10px;
+    background:var(--orange-100);
+    color:var(--orange-600);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:16px;
+    font-size:1.1rem;
+  }
+
+
+  .objective-panel{
+    background:var(--blue-900);
+    border-radius:var(--radius);
+    padding:30px 32px;
+    color:#fff;
+  }
+  .objective-panel .role{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--orange-400);
+    margin-bottom:12px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .objective-panel p{
+    font-size:0.98rem;
+    line-height:1.7;
+    color:rgba(255,255,255,0.88);
+    margin:0;
+  }
+  .deliverables-list{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:0;
+  }
+  .deliverables-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.93rem;
+    color:var(--ink-soft);
+  }
+  .deliverables-list li:first-child{padding-top:0;}
+  .deliverables-list li:last-child{border-bottom:none;}
+  .deliverables-list .tick{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--orange-100);color:var(--orange-600);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-size:0.7rem;font-weight:700;margin-top:1px;
+  }
+
+  .prompt-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .prompt-card-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 22px;
+    background:var(--blue-100);
+    gap:12px;flex-wrap:wrap;
+  }
+  .prompt-card-head .title{
+    font-weight:700;font-size:0.92rem;color:var(--blue-900);
+  }
+  .prompt-card-head .tools{
+    font-family:var(--font-mono);font-size:0.72rem;
+    color:var(--blue-700);
+    background:#fff;
+    padding:4px 10px;border-radius:6px;
+  }
+  .prompt-card-body{
+    padding:20px 22px;
+  }
+  .prompt-card-body p{
+    margin:0;
+    font-family:var(--font-mono);
+    font-size:0.86rem;
+    line-height:1.7;
+    color:var(--ink);
+    background:var(--paper);
+    border-left:3px solid var(--orange-600);
+    padding:14px 16px;
+    border-radius:6px;
+  }
+
+  .vigilance-card{
+    background:var(--orange-100);
+    border-radius:var(--radius);
+    padding:26px 28px;
+  }
+  .vigilance-card h3{
+    color:var(--blue-900);font-size:1.05rem;margin-bottom:14px;font-weight:600;
+  }
+  .vigilance-card ul{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .vigilance-card li{
+    font-size:0.92rem;color:var(--ink-soft);
+    padding-left:18px;position:relative;
+  }
+  .vigilance-card li::before{
+    content:'—';position:absolute;left:0;color:var(--orange-600);font-weight:700;
+  }
+
+  .bias-card{
+    background:var(--blue-900);
+    border-radius:var(--radius);
+    padding:26px 28px;
+    color:#fff;
+  }
+  .bias-card .source{
+    font-family:var(--font-mono);font-size:0.72rem;
+    color:var(--orange-400);margin-bottom:14px;
+  }
+  .bias-card h3{
+    color:#fff;font-size:1.05rem;margin-bottom:14px;font-weight:600;
+  }
+  .bias-card ul{
+    list-style:none;margin:0 0 16px;padding:0;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .bias-card li{
+    font-size:0.92rem;color:rgba(255,255,255,0.78);
+    padding-left:18px;position:relative;
+  }
+  .bias-card li::before{
+    content:'—';position:absolute;left:0;color:var(--orange-400);font-weight:700;
+  }
+  .bias-card .tip{
+    font-size:0.88rem;
+    color:#fff;
+    background:rgba(255,255,255,0.08);
+    padding:12px 14px;
+    border-radius:8px;
+    margin:0;
+  }
+  .bias-card .tip strong{color:var(--orange-400);}
+
+  .checklist-panel{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 30px;
+  }
+  .checklist-panel .check-list{gap:14px;}
+  .checklist-panel .check-list li{
+    font-size:0.93rem;
+  }
+
+  .factcheck-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .factcheck-table th{
+    background:var(--blue-900);
+    color:#fff;
+    text-align:left;
+    padding:14px 18px;
+    font-size:0.82rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .factcheck-table td{
+    padding:16px 18px;
+    border-bottom:1px solid var(--line);
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  .factcheck-table tr:last-child td{border-bottom:none;}
+  .factcheck-table .status{
+    display:inline-flex;align-items:center;gap:6px;
+    font-weight:600;font-size:0.82rem;
+    padding:4px 10px;border-radius:999px;
+  }
+  .factcheck-table .status.true{background:#e3f6ea;color:#1d8a4c;}
+  .factcheck-table .status.check{background:var(--orange-100);color:var(--orange-600);}
+  .factcheck-table .status.false{background:#fbe6e6;color:#c0392b;}
+
+  .posture-note{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    background:var(--blue-100);
+    border-radius:10px;
+    padding:14px 18px;
+    margin:0 0 24px;
+  }
+  .posture-note strong{color:var(--blue-900);}
+
+  /* === SECTION 3: podcast (procédure A/B/C) === */
+  .procedure-block{
+    margin-bottom:32px;
+  }
+  .procedure-head{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:20px;
+  }
+  .procedure-head .letter{
+    width:40px;height:40px;border-radius:10px;
+    background:var(--blue-900);color:var(--orange-400);
+    font-family:var(--font-mono);font-weight:700;font-size:1.05rem;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .procedure-head h3{
+    color:var(--blue-900);font-size:1.1rem;font-weight:600;
+  }
+  .sub-steps{
+    list-style:none;margin:0;padding:0;
+    counter-reset:substep;
+    display:flex;flex-direction:column;gap:0;
+  }
+  .sub-steps > li{
+    counter-increment:substep;
+    position:relative;
+    padding:16px 0 16px 46px;
+    border-bottom:1px solid var(--line);
+  }
+  .sub-steps > li:last-child{border-bottom:none;}
+  .sub-steps > li::before{
+    content:counter(substep);
+    position:absolute;left:0;top:14px;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--orange-100);color:var(--orange-600);
+    font-family:var(--font-mono);font-size:0.8rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .sub-steps > li strong{
+    display:block;color:var(--blue-900);font-size:0.96rem;margin-bottom:4px;
+  }
+  .sub-steps > li p{
+    margin:0;color:var(--ink-soft);font-size:0.9rem;
+  }
+
+  .check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .check-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:0.92rem;color:var(--ink-soft);
+  }
+  .check-list .tick{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--orange-100);color:var(--orange-600);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-size:0.7rem;font-weight:700;margin-top:1px;
+  }
+
+  /* === SECTION 5: Netlify (deploy steps) === */
+  .deploy-steps{
+    counter-reset:step;
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:0;
+  }
+  .deploy-steps li{
+    counter-increment:step;
+    position:relative;
+    padding:18px 0 18px 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .deploy-steps li:last-child{border-bottom:none;}
+  .deploy-steps li::before{
+    content:counter(step);
+    position:absolute;left:0;top:16px;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--orange-600);color:#fff;
+    font-family:var(--font-mono);font-size:0.78rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .deploy-steps strong{display:block;color:var(--blue-900);font-size:0.95rem;margin-bottom:3px;}
+  .deploy-steps span{color:var(--ink-soft);font-size:0.88rem;}
+
+  .method-head{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .method-head .badge{
+    font-size:1.2rem;
+  }
+  .method-head h3{
+    color:var(--blue-900);font-size:1.1rem;font-weight:600;
+  }
+  .method-note{
+    font-size:0.88rem;color:var(--ink-soft);
+    background:var(--blue-100);
+    border-radius:10px;
+    padding:12px 16px;
+    margin-top:18px;
+  }
+  .method-note li{margin-bottom:4px;}
+  .method-note ul{margin:0;padding-left:18px;}
+
+  .test-list{
+    list-style:none;margin:0;padding:0;
+    display:flex;flex-direction:column;gap:0;
+  }
+  .test-list li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:0.93rem;color:var(--ink-soft);
+  }
+  .test-list li:first-child{padding-top:0;}
+  .test-list li:last-child{border-bottom:none;}
+  .test-list .tick{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--blue-100);color:var(--blue-700);
+    flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    font-size:0.7rem;font-weight:700;margin-top:1px;
+  }
+
+  /* === SECTION 6: finalisation === */
+  section.block.closing{
+    background:linear-gradient(160deg, var(--blue-900) 0%, var(--blue-700) 100%);
+    color:#fff;
+    text-align:center;
+  }
+  .closing .wrap{max-width:760px;}
+  .closing .kicker{
+    font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--orange-400);
+    margin-bottom:18px;
+  }
+  .closing h2{
+    color:#fff;
+    font-size:clamp(1.7rem, 3.4vw, 2.4rem);
+    margin-bottom:30px;
+  }
+  .closing p{
+    color:rgba(255,255,255,0.85);
+    font-size:1.04rem;
+    line-height:1.75;
+    margin:0 0 22px;
+    text-align:left;
+  }
+  .closing p:last-of-type{margin-bottom:0;}
+  .closing .signoff{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+  }
+  .closing .signoff .line{
+    width:48px;height:2px;background:var(--orange-600);
+    margin-bottom:14px;
+  }
+  .closing .signoff .sign{
+    font-family:var(--font-display);
+    font-size:1.3rem;
+    font-style:italic;
+    color:#fff;
+  }
+  .closing .signoff .role{
+    font-size:0.82rem;
+    color:rgba(255,255,255,0.6);
+  }
+
+  /* === CTA BAND === */
+  .cta-band{
+    background:linear-gradient(120deg, var(--blue-900), var(--blue-700));
+    border-radius:24px;
+    padding:56px 48px;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:32px;
+    flex-wrap:wrap;
+    margin:0 24px;
+    max-width:calc(var(--maxw) - 48px);
+    margin-left:auto;margin-right:auto;
+  }
+  .cta-band h3{
+    font-size:1.5rem;
+    max-width:24ch;
+  }
+  .cta-band p{
+    color:rgba(255,255,255,0.7);
+    margin:10px 0 0;
+    font-size:0.95rem;
+  }
+
+  /* === FOOTER === */
+  footer{
+    background:var(--blue-900);
+    color:rgba(255,255,255,0.7);
+    padding:56px 0 28px;
+    margin-top:72px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand{
+    font-family:var(--font-display);
+    color:#fff;font-size:1.1rem;font-weight:600;
+    display:flex;align-items:center;gap:8px;margin-bottom:12px;
+  }
+  .footer-brand .dot{width:8px;height:8px;border-radius:50%;background:var(--orange-600);}
+  .footer-grid p{font-size:0.88rem;max-width:32ch;margin:0;}
+  .footer-col h4{
+    color:#fff;font-size:0.85rem;font-weight:600;
+    margin-bottom:14px;text-transform:uppercase;letter-spacing:0.05em;
+    font-family:var(--font-body);
+  }
+  .footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .footer-col a{text-decoration:none;font-size:0.88rem;color:rgba(255,255,255,0.7);}
+  .footer-col a:hover{color:var(--orange-400);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;
+    padding-top:24px;font-size:0.8rem;
+    flex-wrap:wrap;gap:10px;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width:880px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .route-card{order:-1;transform:rotate(1deg);}
+    .grid-3{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:28px;}
+  }
+
+  @media (max-width:680px){
+    .nav-links{
+      position:absolute;top:68px;left:0;right:0;
+      background:#fff;
+      flex-direction:column;
+      padding:14px 24px 22px;
+      border-bottom:1px solid var(--line);
+      display:none;
+      gap:16px;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:flex;}
+    .hero{padding:64px 0 56px;}
+    .hero-blob.b1{width:200px;height:200px;top:-70px;right:-60px;}
+    .hero-blob.b2{width:120px;height:120px;}
+    .hero-shape.star{width:24px;height:24px;}
+    .hero-shape.ring{width:40px;height:40px;}
+    .route-card{transform:rotate(0deg);}
+    .grid-3,.grid-2{grid-template-columns:1fr;}
+    .factcheck-table{display:block;overflow-x:auto;white-space:nowrap;}
+    .cta-band{flex-direction:column;align-items:flex-start;padding:36px 28px;}
+    section.block{padding:60px 0;}
+    .block-head{margin-bottom:32px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .btn:hover{transform:none;}
+    .hero-blob,.hero-shape,.hero-player .live-dot{animation:none;}
+    .route-card{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#" class="nav-brand"><span class="dot"></span>&copy; Loyauthy</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sujet">Sujet</a></li>
+      <li><a href="#contenu">Contenu</a></li>
+      <li><a href="#podcast">Podcast</a></li>
+      <li><a href="#site">Site web</a></li>
+      <li><a href="#netlify">Publier</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div>
+  <svg class="hero-shape star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 0l2.6 8.2L23 11l-8.4 2.8L12 22l-2.6-8.2L1 11l8.4-2.8L12 0z"/>
+  </svg>
+  <span class="hero-shape ring" aria-hidden="true"></span>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Guide projet étudiant</span>
+      <h1>D'une idée vague à un <em>site et un podcast</em> publiés ce soir</h1>
+      <p class="lede">Cinq étapes concrètes pour transformer un sujet de cours en contenu écouté et un site visité — sans connaissances techniques préalables.</p>
+      <div class="hero-cta">
+        <a href="#sujet" class="btn btn-primary">Commencer à l'étape 1</a>
+        <a href="#netlify" class="btn btn-ghost">Aller direct à la publication</a>
+      </div>
+      <div class="hero-player">
+        <span class="player-label"><span class="live-dot"></span>Écouter le podcast du projet</span>
+        <audio controls>
+          <source src="https://dn721806.ca.archive.org/0/items/votre-site-web-pro-avec-l-ia/Votre_site_web_pro_avec_l_IA.m4a" type="audio/mp4">
+          Votre navigateur ne supporte pas la lecture audio.
+        </audio>
+        <span class="player-disclosure">🤖 Podcast généré par IA (NotebookLM)</span>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="route-label">Parcours du guide</div>
+      <ul class="route-steps">
+        <li class="active"><a href="#sujet"><span class="num">01</span><span>Choisir son sujet</span></a></li>
+        <li><a href="#contenu"><span class="num">02</span><span>Générer le contenu</span></a></li>
+        <li><a href="#podcast"><span class="num">03</span><span>Créer un podcast</span></a></li>
+        <li><a href="#site"><span class="num">04</span><span>Créer le site web</span></a></li>
+        <li><a href="#netlify"><span class="num">05</span><span>Publier sur Netlify</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 1 — SUJET -->
+<section class="block" id="sujet">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <span class="step-marker"><span class="line"></span>Étape 01</span>
+        <h2>Choisir son sujet</h2>
+      </div>
+      <p>Définir le cadre avant de déléguer quoi que ce soit à l'IA.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="objective-panel">
+        <div class="role">Objectif de cette étape</div>
+        <p>Avant de toucher à un outil IA ou à du code, vous devez savoir ce que vous voulez produire et pourquoi. Une page web sans intention claire génère du contenu générique. Cette étape vous force à définir le cadre — sujet, cible, structure — avant de déléguer quoi que ce soit à l'IA.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--blue-900);margin-bottom:16px;">Ce que vous devez produire</h3>
+        <ul class="deliverables-list">
+          <li><span class="tick">✓</span>Un sujet précis (un sport, une discipline, une activité, un événement)</li>
+          <li><span class="tick">✓</span>Une cible d'audience (étudiants, amateurs, professionnels, grand public)</li>
+          <li><span class="tick">✓</span>Un titre accrocheur pour votre page</li>
+          <li><span class="tick">✓</span>Une liste de 5 à 7 sections principales (les thèmes que votre page couvrira)</li>
+          <li><span class="tick">✓</span>Un ton éditorial choisi (informatif, sportif, académique, challenger...)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="color:var(--blue-900);margin:48px 0 6px;font-size:1.2rem;">Prompts à utiliser</h3>
+    <p style="color:var(--ink-soft);font-size:0.93rem;margin:0 0 24px;">Utilisez ces prompts sur Claude, ChatGPT ou Copilot. Remplacez [SUJET] par votre sport ou activité.</p>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 1 — Idéation du sujet</span>
+        <span class="tools">Claude / ChatGPT</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Je veux créer une page web pédagogique sur [SUJET] à destination de [CIBLE]. Propose-moi 5 angles d'approche différents pour structurer cette page, avec pour chacun un titre accrocheur et 3 mots-clés thématiques.</p>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 2 — Architecture de la page</span>
+        <span class="tools">Claude / ChatGPT</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Sur la base de l'angle choisi, propose-moi une architecture en 6 sections pour une page web sur [SUJET]. Chaque section doit avoir : un titre court, une phrase de description, et un exemple de contenu concret. La page doit être à la fois informative et engageante pour [CIBLE].</p>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 3 — Vérification de la cohérence</span>
+        <span class="tools">Claude / ChatGPT / Copilot</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Voici l'architecture que j'ai retenue pour ma page web sur [SUJET] : [coller votre liste de sections]. Est-ce que cette structure est cohérente ? Y a-t-il des redondances, des manques ou des sections qui risquent d'être trop courtes ? Propose des améliorations.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:40px;align-items:start;">
+      <div class="vigilance-card">
+        <h3>Points de vigilance</h3>
+        <p style="color:var(--ink-soft);font-size:0.88rem;margin:0 0 14px;">Ce que l'IA ne fera pas à votre place</p>
+        <ul>
+          <li>Choisir un sujet qui vous motive — c'est votre décision stratégique</li>
+          <li>Définir ce qui rend votre page unique par rapport à une page Wikipedia</li>
+          <li>Vérifier que votre sujet est suffisamment documenté pour générer du contenu de qualité</li>
+        </ul>
+      </div>
+      <div class="bias-card">
+        <div class="source">Biais à surveiller à cette étape (Tversky &amp; Kahneman, 1974)</div>
+        <ul>
+          <li>Biais de disponibilité : vous choisissez le premier sujet qui vient, pas forcément le plus pertinent</li>
+          <li>Ancrage : le premier draft de structure proposé par l'IA risque de figer votre réflexion</li>
+        </ul>
+        <p class="tip"><strong>Conseil —</strong> dressez d'abord votre propre liste de sections avant d'interroger l'IA</p>
+      </div>
+    </div>
+
+    <div class="checklist-panel" style="margin-top:32px;">
+      <h3 style="color:var(--blue-900);margin-bottom:18px;font-size:1.05rem;">Checklist avant de passer à l'étape 2</h3>
+      <ul class="check-list">
+        <li><span class="tick">✓</span>Mon sujet est précis (pas "le sport" mais "le skateboard urbain en France")</li>
+        <li><span class="tick">✓</span>J'ai défini ma cible d'audience</li>
+        <li><span class="tick">✓</span>J'ai un titre de page qui donne envie de lire</li>
+        <li><span class="tick">✓</span>J'ai entre 5 et 7 sections avec un titre et une description pour chacune</li>
+        <li><span class="tick">✓</span>J'ai relu la structure proposée par l'IA de façon critique avant de la valider</li>
+        <li><span class="tick">✓</span>J'ai choisi un ton éditorial cohérent avec mon sujet et ma cible</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 — CONTENU -->
+<section class="block" id="contenu">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <span class="step-marker"><span class="line"></span>Étape 02</span>
+        <h2>Générer le contenu</h2>
+      </div>
+      <p>Évaluer, corriger et s'approprier les drafts produits par l'IA.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="objective-panel">
+        <div class="role">Objectif de cette étape</div>
+        <p>Vous avez une structure. Maintenant, il faut la remplir avec du contenu substantiel, documenté et vérifié. L'IA va vous produire des drafts — votre rôle est de les évaluer, les corriger et vous les approprier. Un contenu non relu et non vérifié n'a pas sa place dans un livrable professionnel.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--blue-900);margin-bottom:16px;">Ce que vous devez produire</h3>
+        <ul class="deliverables-list">
+          <li><span class="tick">✓</span>Le texte de chaque section (150 à 300 mots par section minimum)</li>
+          <li><span class="tick">✓</span>Des exemples concrets, des chiffres ou des références vérifiées</li>
+          <li><span class="tick">✓</span>Un texte d'introduction et une conclusion pour la page</li>
+          <li><span class="tick">✓</span>Un tableau de fact-checking : vrai / faux / à vérifier</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="color:var(--blue-900);margin:48px 0 6px;font-size:1.2rem;">Prompts à utiliser</h3>
+    <p class="posture-note" style="margin-top:14px;"><strong>Posture recommandée —</strong> Brouilloniste ou Correcteur selon où vous en êtes dans votre réflexion.</p>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 1 — Rédaction d'une section (Brouilloniste)</span>
+        <span class="tools">Claude / ChatGPT</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Tu es rédacteur spécialisé dans [SUJET]. Rédige la section "[NOM DE LA SECTION]" pour une page web à destination de [CIBLE]. Longueur : 200 mots environ. Ton : [VOTRE TON ÉDITORIAL]. Inclus au moins 2 exemples concrets et évite les généralités.</p>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 2 — Amélioration d'un texte existant (Correcteur)</span>
+        <span class="tools">Claude / Copilot</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Voici un texte que j'ai rédigé sur [SUJET] : [COLLER VOTRE TEXTE]. Améliore la clarté, la fluidité et la structure sans changer le fond ni le sens. Ne modifie pas les exemples que j'ai choisis. Signale ce que tu as changé.</p>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 3 — Vérification des faits</span>
+        <span class="tools">Claude / ChatGPT</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Voici un texte sur [SUJET] généré par IA : [COLLER LE TEXTE]. Identifie tous les points factuels (chiffres, dates, noms, règlements, statistiques) qui nécessitent une vérification dans une source primaire. Classe-les en 3 catégories : probablement exact / à vérifier / potentiellement faux.</p>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 4 — Introduction de la page</span>
+        <span class="tools">Claude / ChatGPT / Copilot</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Rédige une introduction percutante (100 mots max) pour une page web sur [SUJET] à destination de [CIBLE]. Elle doit : poser le sujet, surprendre le lecteur avec une information ou une question, et donner envie de lire la suite. Ton : [VOTRE TON].</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--blue-900);margin:48px 0 18px;font-size:1.1rem;">Exemple de tableau de fact-checking</h3>
+    <table class="factcheck-table">
+      <thead>
+        <tr>
+          <th>Point factuel</th>
+          <th>Statut</th>
+          <th>Source à vérifier</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nom du champion / chiffre cité</td>
+          <td><span class="status true">Vrai</span></td>
+          <td>Site officiel de la fédération</td>
+        </tr>
+        <tr>
+          <td>Date de la compétition / règlement</td>
+          <td><span class="status check">À vérifier</span></td>
+          <td>Presse spécialisée</td>
+        </tr>
+        <tr>
+          <td>Statistique générée par l'IA</td>
+          <td><span class="status false">Potentiellement faux</span></td>
+          <td>Base de données officielle</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2" style="margin-top:40px;align-items:start;">
+      <div class="vigilance-card">
+        <h3>Points de vigilance</h3>
+        <p style="color:var(--ink-soft);font-size:0.88rem;margin:0 0 14px;">Les hallucinations — rappel critique</p>
+        <ul>
+          <li>L'IA peut inventer des chiffres, des noms de champions, des dates de compétitions, des règlements</li>
+          <li>Un texte bien écrit n'est pas un texte exact — la fluence ne garantit pas la vérité</li>
+          <li>Vérifiez systématiquement : noms propres, statistiques, palmarès, fédérations, dates clés</li>
+          <li>Source primaire : site officiel de la fédération, presse spécialisée, base de données officielle</li>
+        </ul>
+      </div>
+      <div class="bias-card">
+        <div class="source">Règle d'appropriation — ce qui est attendu</div>
+        <ul>
+          <li>Vous ne pouvez pas remettre un texte brut généré par l'IA sans modification</li>
+          <li>Minimum attendu : relecture critique, reformulation d'au moins 30% du contenu, ajout d'exemples personnels</li>
+          <li>Dans votre livrable final : indiquez quelle stratégie IA vous avez utilisée (brouilloniste, correcteur...)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="checklist-panel" style="margin-top:32px;">
+      <h3 style="color:var(--blue-900);margin-bottom:18px;font-size:1.05rem;">Checklist avant de passer à l'étape 3</h3>
+      <ul class="check-list">
+        <li><span class="tick">✓</span>Toutes mes sections ont un contenu rédigé d'au moins 150 mots</li>
+        <li><span class="tick">✓</span>J'ai vérifié les chiffres et faits clés dans des sources primaires</li>
+        <li><span class="tick">✓</span>J'ai produit un tableau de fact-checking (vrai / faux / à vérifier)</li>
+        <li><span class="tick">✓</span>Mon texte a été relu et partiellement réécrit — ce n'est pas un copier-coller brut</li>
+        <li><span class="tick">✓</span>J'ai une introduction et une phrase d'accroche pour chaque section</li>
+        <li><span class="tick">✓</span>Le ton est cohérent sur toute la page</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3 — PODCAST -->
+<section class="block" id="podcast">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <span class="step-marker"><span class="line"></span>Étape 03</span>
+        <h2>Créer un podcast</h2>
+      </div>
+      <p>Générer, écouter, héberger : du document source au lien audio.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="objective-panel">
+        <div class="role">Objectif de cette étape</div>
+        <p>NotebookLM (Google) génère automatiquement un podcast audio à partir de vos documents. Il s'agit d'une conversation entre deux voix synthétiques qui synthétisent votre contenu. Vous allez créer ce podcast, l'héberger sur Archive.org, et récupérer le lien direct pour l'intégrer dans votre page.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--blue-900);margin-bottom:16px;">Ce que vous devez produire</h3>
+        <ul class="deliverables-list">
+          <li><span class="tick">✓</span>Un fichier audio .m4a ou .mp3 généré par NotebookLM</li>
+          <li><span class="tick">✓</span>Le fichier hébergé sur Archive.org (gratuit, illimité)</li>
+          <li><span class="tick">✓</span>L'URL directe du fichier audio (format : https://dn....archive.org/.../fichier.m4a)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="color:var(--blue-900);margin:48px 0 24px;font-size:1.2rem;">Procédure pas à pas</h3>
+
+    <div class="procedure-block">
+      <div class="procedure-head">
+        <span class="letter">A</span>
+        <h3>Préparer vos sources dans NotebookLM</h3>
+      </div>
+      <ol class="sub-steps">
+        <li>
+          <strong>Créer le notebook</strong>
+          <p>Allez sur notebooklm.google.com et créez un nouveau notebook</p>
+        </li>
+        <li>
+          <strong>Importer les sources</strong>
+          <p>Collez votre contenu textuel rédigé à l'étape 2, ou ajoutez des URLs de sites de référence sur votre sujet</p>
+        </li>
+        <li>
+          <strong>Attendre l'indexation</strong>
+          <p>NotebookLM indexe vos sources en environ 30 secondes</p>
+        </li>
+        <li>
+          <strong>Paramétrer le notebook</strong>
+          <p>Personnaliser et affiner le titre si besoin</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="procedure-block">
+      <div class="procedure-head">
+        <span class="letter">B</span>
+        <h3>Générer le podcast</h3>
+      </div>
+      <ol class="sub-steps">
+        <li>
+          <strong>Lancer la génération</strong>
+          <p>Dans NotebookLM, cliquez sur "Résumé audio" dans le panneau de droite, définissez les consignes (mode du podcast et ton à employer), puis sur "Generate"</p>
+        </li>
+      </ol>
+
+      <div class="prompt-card" style="margin-top:18px;">
+        <div class="prompt-card-head">
+          <span class="title">Prompt de préparation</span>
+          <span class="tools">NotebookLM</span>
+        </div>
+        <div class="prompt-card-body">
+          <p>Je vais générer un podcast sur [SUJET] avec NotebookLM. Rédige un document de synthèse de 500 mots qui servira de source principale : les 5 points clés à connaître sur ce sujet, 3 exemples concrets, et 2 questions que le podcast devrait aborder pour intéresser [CIBLE].</p>
+        </div>
+      </div>
+
+      <ol class="sub-steps" style="margin-top:18px;">
+        <li>
+          <strong>Écouter et évaluer</strong>
+          <p>NotebookLM crée un podcast de 5 à 15 minutes — écoutez le résultat : le contenu est-il fidèle ?</p>
+        </li>
+        <li>
+          <strong>Télécharger</strong>
+          <p>Téléchargez le fichier audio (.m4a)</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="vigilance-card" style="margin-bottom:32px;">
+      <h3>Points de vigilance</h3>
+      <p style="color:var(--ink-soft);font-size:0.88rem;margin:0 0 14px;">Ce que NotebookLM peut mal faire</p>
+      <ul>
+        <li>Inventer des informations non présentes dans vos sources (hallucinations)</li>
+        <li>Prononcer incorrectement des noms propres ou termes techniques</li>
+        <li>Produire un podcast trop généraliste si vos sources sont pauvres</li>
+        <li>Écoutez toujours le résultat avant de l'intégrer à votre page</li>
+      </ul>
+    </div>
+
+    <div class="procedure-block">
+      <div class="procedure-head">
+        <span class="letter">C</span>
+        <h3>Héberger sur Archive.org</h3>
+      </div>
+      <ol class="sub-steps">
+        <li>
+          <strong>Créer un compte</strong>
+          <p>Créez un compte gratuit sur archive.org</p>
+        </li>
+        <li>
+          <strong>Uploader</strong>
+          <p>Cliquez sur "Upload" puis "Upload files", donnez un identifiant unique à votre item (ex : 'blog du jardinier')</p>
+        </li>
+        <li>
+          <strong>Récupérer l'URL</strong>
+          <p>Une fois uploadé, allez dans les détails de l'item. Clic droit sur le nom du fichier → Copier le lien. L'URL ressemble à : https://dn711507.ca.archive.org/0/items/votre-id/fichier.m4a</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="checklist-panel">
+      <h3 style="color:var(--blue-900);margin-bottom:18px;font-size:1.05rem;">Checklist avant de passer à l'étape 4</h3>
+      <ul class="check-list">
+        <li><span class="tick">✓</span>Mon podcast a été généré et écouté en entier</li>
+        <li><span class="tick">✓</span>Le contenu est fidèle à mes sources et ne contient pas d'erreurs factuelles</li>
+        <li><span class="tick">✓</span>Le fichier audio est uploadé sur Archive.org</li>
+        <li><span class="tick">✓</span>J'ai récupéré l'URL directe du fichier .m4a ou .mp3</li>
+        <li><span class="tick">✓</span>L'URL fonctionne (je l'ai testée dans mon navigateur)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4 — SITE WEB -->
+<section class="block" id="site">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <span class="step-marker"><span class="line"></span>Étape 04</span>
+        <h2>Créer le site web</h2>
+      </div>
+      <p>L'IA code, vous dirigez et vous vérifiez.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="objective-panel">
+        <div class="role">Objectif de cette étape</div>
+        <p>Vous avez le contenu, vous avez l'audio. Il faut maintenant créer la page web. Vous allez utiliser Claude ou ChatGPT pour générer un fichier HTML complet — un seul fichier autonome, sans framework complexe. L'IA code, vous dirigez et vous vérifiez.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--blue-900);margin-bottom:16px;">Ce que vous devez produire</h3>
+        <ul class="deliverables-list">
+          <li><span class="tick">✓</span>Un fichier index.html unique et autonome (CSS et JS inclus)</li>
+          <li><span class="tick">✓</span>Une page avec toutes vos sections de contenu intégrées</li>
+          <li><span class="tick">✓</span>Le player audio intégré (lien Archive.org)</li>
+          <li><span class="tick">✓</span>Un design cohérent avec votre sujet et votre cible</li>
+          <li><span class="tick">✓</span>Une page responsive (lisible sur mobile et desktop)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="color:var(--blue-900);margin:48px 0 24px;font-size:1.2rem;">Prompts à utiliser</h3>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 1 — Création du site complet</span>
+        <span class="tools">Claude (recommandé)</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Crée une page web HTML complète (un seul fichier, CSS inclus) sur [SUJET] pour [CIBLE]. Palette de couleurs : [COULEUR 1] et [COULEUR 2]. Typographie : moderne et lisible. La page doit contenir ces sections : [COLLER VOTRE LISTE DE SECTIONS]. Inclus un hero avec un titre accrocheur, une navigation simple et un footer. Le design doit être professionnel et responsive mobile.</p>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 2 — Intégrer votre contenu</span>
+        <span class="tools">Claude / ChatGPT</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Voici le contenu de la section "[NOM DE LA SECTION]" : [COLLER VOTRE TEXTE]. Intègre ce contenu dans la page HTML en remplaçant le placeholder correspondant. Conserve exactement le texte que je t'ai fourni, sans le résumer ni le modifier.</p>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 3 — Intégrer le podcast audio</span>
+        <span class="tools">Claude</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Dans ma page HTML, intègre un player audio dans le hero en utilisant cette URL : [VOTRE URL ARCHIVE.ORG]. Utilise une balise &lt;audio controls&gt; native avec la source en type audio/mp4. Stylise le player pour qu'il s'intègre visuellement dans le design de la page.</p>
+      </div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT 4 — Corriger un problème de rendu</span>
+        <span class="tools">Claude / ChatGPT</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Dans ma page HTML, [DÉCRIRE LE PROBLÈME : ex. la section Résultats s'affiche mal sur mobile / les couleurs ne correspondent pas]. Voici le code concerné : [COLLER LE CODE]. Corrige ce problème sans toucher aux autres sections.</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--blue-900);margin:48px 0 24px;font-size:1.2rem;">Workflow recommandé</h3>
+    <ol class="sub-steps" style="margin-bottom:40px;">
+      <li>
+        <strong>Squelette HTML</strong>
+        <p>Générez le squelette HTML complet avec le Prompt 1</p>
+      </li>
+      <li>
+        <strong>Test navigateur</strong>
+        <p>Testez-le en ouvrant le fichier dans votre navigateur</p>
+      </li>
+      <li>
+        <strong>Intégration du contenu</strong>
+        <p>Intégrez votre contenu section par section avec le Prompt 2</p>
+      </li>
+      <li>
+        <strong>Podcast</strong>
+        <p>Intégrez le podcast avec le Prompt 3</p>
+      </li>
+      <li>
+        <strong>Test mobile</strong>
+        <p>Testez sur mobile (F12 &gt; mode responsive dans votre navigateur)</p>
+      </li>
+      <li>
+        <strong>Corrections</strong>
+        <p>Corrigez les problèmes visuels avec le Prompt 4</p>
+      </li>
+    </ol>
+
+    <div class="vigilance-card" style="margin-bottom:32px;">
+      <h3>Règles d'or</h3>
+      <p style="color:var(--ink-soft);font-size:0.88rem;margin:0 0 14px;">Travailler avec du code IA</p>
+      <ul>
+        <li>Testez après chaque modification — ne cumulez pas les changements sans tester</li>
+        <li>Conservez une copie de sauvegarde avant chaque grosse modification</li>
+        <li>Décrivez précisément le problème à corriger — plus c'est précis, mieux c'est</li>
+        <li>Si l'IA casse quelque chose, demandez-lui d'annuler le dernier changement</li>
+        <li>Mentionnez sur votre page que le podcast a été généré par IA (NotebookLM). C'est une obligation de transparence — AI Act, article 52 (obligation d'information sur le contenu IA)</li>
+      </ul>
+    </div>
+
+    <div class="checklist-panel">
+      <h3 style="color:var(--blue-900);margin-bottom:18px;font-size:1.05rem;">Checklist avant de passer à l'étape 5</h3>
+      <ul class="check-list">
+        <li><span class="tick">✓</span>Mon fichier index.html s'ouvre correctement dans le navigateur</li>
+        <li><span class="tick">✓</span>Toutes mes sections sont présentes avec le bon contenu</li>
+        <li><span class="tick">✓</span>Le player audio fonctionne (le son se lance bien)</li>
+        <li><span class="tick">✓</span>La page est lisible sur mobile (testé en mode responsive)</li>
+        <li><span class="tick">✓</span>Le design est cohérent et professionnel</li>
+        <li><span class="tick">✓</span>Il n'y a pas de placeholder ou de texte générique restant ("Lorem ipsum", etc.)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 — NETLIFY -->
+<section class="block" id="netlify">
+  <div class="wrap">
+    <div class="block-head">
+      <div>
+        <span class="step-marker"><span class="line"></span>Étape 05</span>
+        <h2>Publier sur Netlify</h2>
+      </div>
+      <p>Une URL publique, accessible depuis n'importe quel appareil.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="objective-panel">
+        <div class="role">Objectif de cette étape</div>
+        <p>Votre site doit être accessible en ligne, via une URL publique, depuis n'importe quel appareil. Netlify permet de déployer un site statique (HTML/CSS/JS) en quelques clics et gratuitement. Pas besoin de compte développeur ni de serveur.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--blue-900);margin-bottom:16px;">Ce que vous devez produire</h3>
+        <ul class="deliverables-list">
+          <li><span class="tick">✓</span>Une URL publique en ligne (ex : mon-sujet.netlify.app)</li>
+          <li><span class="tick">✓</span>Le site accessible et fonctionnel depuis un smartphone</li>
+          <li><span class="tick">✓</span>Un lien à partager avec votre enseignant pour évaluation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:48px;align-items:start;">
+      <div>
+        <div class="method-head"><span class="badge">🔧</span><h3>Méthode Glisser-Déposer — 2 minutes chrono</h3></div>
+        <ol class="deploy-steps">
+          <li><strong>Aller sur Netlify Drop</strong><span>Allez sur netlify.com/drop dans votre navigateur</span></li>
+          <li><strong>Glisser-déposer</strong><span>Glissez-déposez votre fichier index.html directement sur la page (ou un dossier si vous avez plusieurs fichiers)</span></li>
+          <li><strong>URL automatique</strong><span>Netlify génère une URL automatiquement (ex : magical-sundae-3f8c2a.netlify.app)</span></li>
+          <li><strong>Tester</strong><span>Testez l'URL dans un autre onglet et sur votre smartphone</span></li>
+          <li><strong>Personnaliser</strong><span>Pour personnaliser l'URL : dans Netlify > Site settings > Change site name</span></li>
+        </ol>
+        <div class="method-note">
+          <strong style="color:var(--blue-900);display:block;margin-bottom:6px;font-size:0.88rem;">Structure de fichiers si vous n'avez qu'un fichier HTML</strong>
+          <ul>
+            <li>Un seul fichier index.html suffit — glissez-le directement</li>
+            <li>Pas besoin de ZIP si vous n'avez qu'un fichier</li>
+            <li>Si vous avez plusieurs fichiers : mettez-les dans un dossier et glissez le dossier</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="method-head"><span class="badge">🔗</span><h3>Déploiement automatique via GitHub</h3></div>
+        <ol class="deploy-steps">
+          <li><strong>Repository GitHub</strong><span>Créez un repository GitHub et poussez votre index.html</span></li>
+          <li><strong>Connecter Netlify</strong><span>Dans Netlify : New site > Import from GitHub > Sélectionnez votre repo</span></li>
+          <li><strong>Laisser les paramètres par défaut</strong><span>Pas de build command pour du HTML pur</span></li>
+          <li><strong>Auto-redéploiement</strong><span>Chaque mise à jour du repo redéploie automatiquement le site</span></li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 style="color:var(--blue-900);margin:48px 0 24px;font-size:1.2rem;">Prompt de diagnostic</h3>
+    <div class="prompt-card">
+      <div class="prompt-card-head">
+        <span class="title">PROMPT — Diagnostic d'un problème sur Netlify</span>
+        <span class="tools">Claude / ChatGPT</span>
+      </div>
+      <div class="prompt-card-body">
+        <p>Mon site HTML est déployé sur Netlify mais [DÉCRIRE LE PROBLÈME : ex. les images ne s'affichent pas / le player audio ne fonctionne pas]. Voici mon code : [COLLER LE CODE CONCERNÉ]. Qu'est-ce qui peut causer ce problème et comment le corriger ?</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:48px;align-items:start;">
+      <div class="checklist-panel">
+        <h3 style="color:var(--blue-900);margin-bottom:18px;font-size:1.05rem;">🧪 Tests à réaliser</h3>
+        <ul class="test-list">
+          <li><span class="tick">✓</span>Testez l'URL sur Chrome, Firefox et Safari</li>
+          <li><span class="tick">✓</span>Testez sur un smartphone (votre site doit être lisible sans zoom)</li>
+          <li><span class="tick">✓</span>Vérifiez que le player audio fonctionne bien en ligne</li>
+          <li><span class="tick">✓</span>Vérifiez que tous les liens internes (ancres de navigation) fonctionnent</li>
+          <li><span class="tick">✓</span>Faites tester le site par un camarade qui ne connaît pas votre sujet</li>
+        </ul>
+      </div>
+      <div class="checklist-panel">
+        <h3 style="color:var(--blue-900);margin-bottom:18px;font-size:1.05rem;">Checklist avant de passer à l'étape 6</h3>
+        <ul class="check-list">
+          <li><span class="tick">✓</span>Mon site est accessible via une URL publique Netlify</li>
+          <li><span class="tick">✓</span>L'URL fonctionne sur mobile (testé sur smartphone)</li>
+          <li><span class="tick">✓</span>Le player audio se lance correctement depuis l'URL en ligne</li>
+          <li><span class="tick">✓</span>J'ai personnalisé le nom de l'URL (pas de nom générique type "magical-sundae")</li>
+          <li><span class="tick">✓</span>J'ai testé sur au moins deux navigateurs différents</li>
+          <li><span class="tick">✓</span>J'ai copié l'URL finale pour la partager à l'étape 6</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 — FINALISATION -->
+<section class="block closing" id="finalisation">
+  <div class="wrap">
+    <span class="kicker">Finalisation</span>
+    <h2>Eh bien voilà, bravo !</h2>
+    <p>Vous avez publié votre sujet sur un site web en y intégrant un podcast. Le tout, grâce à l'IA.</p>
+    <p>Vous avez, au-delà d'utiliser des outils et des compétences techniques sans être des experts, saisi la force de l'Intelligence Artificielle pour générer du contenu professionnel et efficace au service de l'entreprise.</p>
+    <p>Mais, le plus important, est que vous avez fait preuve d'intelligence humaine en ne laissant pas faire l'IA, mais en l'utilisant pour ce qu'elle est : un outil ! Gardez à l'esprit que votre plus-value réside dans la conception, la stratégie, les objectifs et la finalité que vous donnez aux tâches de l'IA.</p>
+    <p>Et rappelez-vous, un collaborateur qui ne fait que copier-coller les informations provenant de l'IA, sans aucun esprit critique ni modération, n'apporte aucune valeur à l'entreprise, et ne gardera tout simplement pas sa place.</p>
+    <p>Bravo et bonne continuation !</p>
+    <div class="signoff">
+      <span class="line"></span>
+      <span class="sign">Thierry</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="dot"></span>Sujet → En ligne</div>
+        <p>Un guide en cinq étapes pour transformer un travail de recherche en podcast et site web publiés, pensé pour des étudiants sans expérience technique.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Étapes</h4>
+        <ul>
+          <li><a href="#sujet">Choisir son sujet</a></li>
+          <li><a href="#contenu">Générer le contenu</a></li>
+          <li><a href="#podcast">Créer un podcast</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Publication</h4>
+        <ul>
+          <li><a href="#site">Créer le site web</a></li>
+          <li><a href="#netlify">Publier sur Netlify</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Guide pédagogique — usage libre en contexte scolaire.</span>
+      <span>5 étapes, du sujet à la mise en ligne.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
